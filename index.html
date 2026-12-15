@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Landing page</title>
+    <title>Firmax3 Philippines</title>
     <script src="./_runtime/react.js"></script>
     <script src="./_runtime/react-dom.js"></script>
     <script src="./_runtime/support.js"></script>
@@ -100,7 +100,8 @@
                             fresher and more radiant look with regular use.</p>
                         <div class="price">
                             <button class="opt on"><b>₱4,900</b><span>1 JAR</span></button>
-                            <button class="opt"><b>₱6,380</b><span>2 JARS</span></button>
+                            <button class="opt"><b>₱6,380</b><span>2 JARS</span><small class="sv">Save ₱3,420</small><i
+                                    class="off"><em class="a">35% OFF</em></i></button>
                         </div>
                         <a class="btn" href="#buy">Order now</a>
                     </div>
@@ -188,21 +189,53 @@
                 <div class="wrap center">
                     <div class="eyebrow" style="color:#fff;opacity:.8">Order</div>
                     <h2>Purchase now</h2>
-                    <div class="box" style="text-align:left">
-                        <div class="chk">
-                            <label><input type="checkbox" name="pkg"><span>Buy 1 for ₱4,900 SRP per Firmax3
-                                    Cream</span></label>
-                            <label><input type="checkbox" name="pkg"><span>Buy 2 for ₱6,380 (Firmax3
-                                    Cream)</span></label>
+                    <div class="box ofm" style="text-align:left">
+                        <form id="orderForm" novalidate="">
+                            <div class="frow">
+                                <div class="fld"><label class="vh" for="of-name">Full Name</label><input id="of-name"
+                                        name="name" type="text" autocomplete="name" placeholder="Full Name" required="">
+                                </div>
+                                <div class="fld"><label class="vh" for="of-phone">Phone Number</label><input
+                                        id="of-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel"
+                                        placeholder="Phone Number (09XX XXX XXXX)" required=""></div>
+                                <div class="fld"><label class="vh" for="of-addr">Complete Address</label><input
+                                        id="of-addr" name="address" type="text" autocomplete="street-address"
+                                        placeholder="Complete Address" required=""></div>
+                            </div>
+                            <div class="chk" role="group" aria-label="Choose your package">
+                                <label><input type="checkbox" name="pkg" value="1"
+                                        data-label="Buy 1 for ₱4,900 SRP per Firmax3 Cream" checked=""><span>Buy 1 for
+                                        ₱4,900 SRP per Firmax3 Cream</span></label>
+                                <label><input type="checkbox" name="pkg" value="2"
+                                        data-label="Buy 2 for ₱6,380 (Firmax3 Cream)"><span>Buy 2 for ₱6,380 (Firmax3
+                                        Cream)<small class="sv2">Save ₱3,420</small></span><i class="off"><em
+                                            class="a">35% OFF</em></i></label>
+                            </div>
+                            <div class="vh" aria-hidden="true"><label>Leave this empty<input name="website" type="text"
+                                        tabindex="-1" autocomplete="off"></label></div>
+                            <p class="ferr" id="of-err" role="alert" aria-live="polite"></p>
+                            <div class="fbtn"><button class="btn pill" type="submit">ORDER NOW</button></div>
+                            <ul class="perks2">
+                                <li>Nationwide home delivery</li>
+                                <li>Inspect and pay upon receipt</li>
+                            </ul>
+                        </form>
+                        <div class="fok" id="of-review" hidden="">
+                            <h3>Please review your order</h3>
+                            <p>Check that your details are correct. <b>Your order has not been sent yet.</b></p>
+                            <dl id="of-sum"></dl>
+                            <p class="ferr" id="of-err2" role="alert" aria-live="polite"></p>
+                            <div class="fbtns"><button class="btn pill ghost" type="button"
+                                    id="of-edit">EDIT</button><button class="btn pill" type="button"
+                                    id="of-confirm">CONFIRM ORDER</button></div>
                         </div>
-                        <label>Full name</label>
-                        <div class="in">Your name</div>
-                        <label>Mobile number</label>
-                        <div class="in">09XX XXX XXXX</div>
-                        <label>Delivery address</label>
-                        <div class="in">House no., street, city</div>
-                        <div style="margin-top:22px"><a class="btn" style="width:100%" href="#buy">Order now</a></div>
-                        <div class="perks"><span>Nationwide delivery</span><span>Pay upon receipt</span></div>
+                        <div class="fok" id="of-done" hidden="">
+                            <div class="tick" aria-hidden="true">✓</div>
+                            <h3>Order sent successfully!</h3>
+                            <p id="of-donemsg"></p>
+                            <dl id="of-sum2"></dl>
+                            <button class="btn pill ghost" type="button" id="of-new">PLACE ANOTHER ORDER</button>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -659,6 +692,71 @@
             var t = e.target;
             if (t && t.name === 'pkg' && t.checked) { document.querySelectorAll('input[name="pkg"]').forEach(function (o) { if (o !== t) o.checked = false; }); }
         });
+    </script>
+    <script>
+        (function () {
+            /* Google Apps Script web app URL that saves orders to the sheet and emails the shop. */
+            var ORDER_ENDPOINT = 'https://script.google.com/macros/s/AKfycbw1mAZoj_fyUnElDT-HzKP70tPQrDWZz8bCgRZkxzPy18Qn-Jfsg82x_ZIoRzXVKd82/exec';
+            var order = null;
+            function $(i) { return document.getElementById(i); }
+            function normPhone(raw) {
+                var p = String(raw || '').replace(/[\s\-().]/g, '');
+                if (/^\+639\d{9}$/.test(p)) p = '0' + p.slice(3);
+                else if (/^639\d{9}$/.test(p)) p = '0' + p.slice(2);
+                else if (/^9\d{9}$/.test(p)) p = '0' + p;
+                if (!/^09\d{9}$/.test(p) || /^(\d)\1+$/.test(p)) return null;
+                return p;
+            }
+            function fmtPhone(p) { return p.replace(/^(\d{4})(\d{3})(\d{4})$/, '$1 $2 $3'); }
+            function peso(n) { return '\u20b1' + n.toLocaleString('en-US'); }
+            function fill(dl, o) {
+                dl.textContent = '';
+                [['Name', o.name], ['Phone', fmtPhone(o.phone)], ['Address', o.address], ['Order', o.package], ['Total', peso(o.total)]].forEach(function (r, i) {
+                    var dt = document.createElement('dt'); dt.textContent = r[0];
+                    var dd = document.createElement('dd'); dd.textContent = r[1]; if (i === 1 || i === 4) dd.className = 'hl';
+                    dl.appendChild(dt); dl.appendChild(dd);
+                });
+            }
+            function show(id) { ['orderForm', 'of-review', 'of-done'].forEach(function (x) { $(x).hidden = (x !== id); }); }
+            document.addEventListener('submit', function (e) {
+                var f = e.target; if (!f || f.id !== 'orderForm') return;
+                e.preventDefault();
+                var v = function (n) { return (f.elements[n] && f.elements[n].value || '').trim(); };
+                if (v('website')) return;
+                var err = $('of-err'), pkg = f.querySelector('input[name="pkg"]:checked');
+                ['name', 'phone', 'address'].forEach(function (n) { f.elements[n].removeAttribute('aria-invalid'); });
+                var phone = normPhone(v('phone')), bad = null, msg = '';
+                if (v('name').length < 2) { bad = 'name'; msg = 'Please enter your full name.'; }
+                else if (!phone) { bad = 'phone'; msg = 'Please enter a valid Philippine mobile number, for example 0917 123 4567.'; }
+                else if (v('address').length < 8) { bad = 'address'; msg = 'Please enter your complete address.'; }
+                else if (!pkg) { msg = 'Please choose Buy 1 or Buy 2.'; }
+                if (msg) { err.textContent = msg; if (bad) { f.elements[bad].setAttribute('aria-invalid', 'true'); f.elements[bad].focus(); } return; }
+                err.textContent = '';
+                var qty = pkg.value;
+                order = { name: v('name'), phone: phone, address: v('address'), package: pkg.getAttribute('data-label'), qty: qty, total: qty === '2' ? 6380 : 4900, website: '' };
+                f.elements.phone.value = fmtPhone(phone);
+                fill($('of-sum'), order); $('of-err2').textContent = '';
+                show('of-review');
+                var r = $('of-review'); if (r.scrollIntoView) r.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+            document.addEventListener('click', function (e) {
+                var id = e.target && e.target.id;
+                if (id === 'of-edit') { show('orderForm'); var n = $('of-name'); if (n) n.focus(); }
+                else if (id === 'of-new') { var f = $('orderForm'); f.reset(); order = null; show('orderForm'); }
+                else if (id === 'of-confirm' && order) {
+                    var btn = e.target, err = $('of-err2'), ed = $('of-edit');
+                    btn.disabled = true; ed.disabled = true; btn.textContent = 'SENDING...'; err.textContent = '';
+                    fetch(ORDER_ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(order) })
+                        .then(function () {
+                            fill($('of-sum2'), order);
+                            $('of-donemsg').textContent = 'Thank you, ' + order.name + '! Your order has been sent. We will contact you at ' + fmtPhone(order.phone) + ' to confirm it.';
+                            show('of-done');
+                        })
+                        .catch(function () { err.textContent = 'Sorry, your order could not be sent. Please check your internet connection and try again.'; })
+                        .then(function () { btn.disabled = false; ed.disabled = false; btn.textContent = 'CONFIRM ORDER'; });
+                }
+            });
+        })();
     </script>
     <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":3600}}'>
 class Component extends DCLogic {
