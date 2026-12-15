@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Landing page</title>
+    <script src="./_runtime/react.js"></script>
+    <script src="./_runtime/react-dom.js"></script>
+    <script src="./_runtime/support.js"></script>
+    <link rel="stylesheet" href="default.css">
+</head>
+
+<body>
+    <x-dc>
+        <helmet>
+            <link rel="preconnect" href="https://fonts.googleapis.com">
+            <link
+                href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;family=Oswald:wght@500;600&amp;display=swap"
+                rel="stylesheet">
+        </helmet>
+        <div class="pg">
+
+            <header class="nav">
+                <div class="wrap">
+                    <a href="#" style="display:flex;align-items:center;margin-left:0"><img
+                            src="./assets/ac6940a111fbd256d1c00f9f1206219b.png" alt="Firmax3"
+                            style="display:block;height:44px;width:auto;margin:0"></a>
+                    <nav><a href="#reasons">Benefits</a><a href="#how">How to use</a><a
+                            href="#ingredients">Ingredients</a><a href="#buy">Order</a></nav>
+                    <button class="burger" type="button" aria-label="Open menu"
+                        aria-expanded="false"><span></span><span></span><span></span></button>
+                </div>
+            </header>
+
+            <section class="hero"><svg class="hglow" viewBox="0 0 1344 756" preserveAspectRatio="xMidYMid slice"
+                    aria-hidden="true">
+                    <defs>
+                        <radialGradient id="hg1">
+                            <stop offset="0" stop-color="#fff"></stop>
+                            <stop offset=".25" stop-color="#ffb3be" stop-opacity=".9"></stop>
+                            <stop offset="1" stop-color="#C9283E" stop-opacity="0"></stop>
+                        </radialGradient>
+                    </defs>
+                    <circle r="22" fill="url(#hg1)">
+                        <animateMotion dur="7s" begin="0s" repeatCount="indefinite"
+                            path="M480 756 C560 620 700 540 880 480 S1080 400 1110 300 S1140 100 1150 0">
+                        </animateMotion>
+                    </circle>
+                    <circle r="16" fill="url(#hg1)">
+                        <animateMotion dur="7s" begin="3.5s" repeatCount="indefinite"
+                            path="M480 756 C560 620 700 540 880 480 S1080 400 1110 300 S1140 100 1150 0">
+                        </animateMotion>
+                    </circle>
+                    <circle r="20" fill="url(#hg1)">
+                        <animateMotion dur="6s" begin="1s" repeatCount="indefinite"
+                            path="M700 756 C760 640 900 560 1060 470 S1250 330 1344 200"></animateMotion>
+                    </circle>
+                    <circle r="14" fill="url(#hg1)">
+                        <animateMotion dur="6s" begin="4s" repeatCount="indefinite"
+                            path="M700 756 C760 640 900 560 1060 470 S1250 330 1344 200"></animateMotion>
+                    </circle>
+                    <circle cx="1090" cy="310" r="14" fill="url(#hg1)" opacity=".2">
+                        <animate attributeName="opacity" values=".1;1;.1" dur="2.6s" begin="0s"
+                            repeatCount="indefinite"></animate>
+                        <animate attributeName="r" values="8;26;8" dur="2.6s" begin="0s" repeatCount="indefinite">
+                        </animate>
+                    </circle>
+                    <circle cx="1170" cy="395" r="14" fill="url(#hg1)" opacity=".2">
+                        <animate attributeName="opacity" values=".1;1;.1" dur="3.1s" begin="0.8s"
+                            repeatCount="indefinite"></animate>
+                        <animate attributeName="r" values="8;26;8" dur="3.1s" begin="0.8s" repeatCount="indefinite">
+                        </animate>
+                    </circle>
+                    <circle cx="690" cy="540" r="14" fill="url(#hg1)" opacity=".2">
+                        <animate attributeName="opacity" values=".1;1;.1" dur="2.8s" begin="1.4s"
+                            repeatCount="indefinite"></animate>
+                        <animate attributeName="r" values="8;26;8" dur="2.8s" begin="1.4s" repeatCount="indefinite">
+                        </animate>
+                    </circle>
+                    <circle cx="790" cy="600" r="14" fill="url(#hg1)" opacity=".2">
+                        <animate attributeName="opacity" values=".1;1;.1" dur="3.4s" begin="0.4s"
+                            repeatCount="indefinite"></animate>
+                        <animate attributeName="r" values="8;26;8" dur="3.4s" begin="0.4s" repeatCount="indefinite">
+                        </animate>
+                    </circle>
+                    <circle cx="1000" cy="440" r="14" fill="url(#hg1)" opacity=".2">
+                        <animate attributeName="opacity" values=".1;1;.1" dur="3.0s" begin="2s"
+                            repeatCount="indefinite"></animate>
+                        <animate attributeName="r" values="8;26;8" dur="3.0s" begin="2s" repeatCount="indefinite">
+                        </animate>
+                    </circle>
+                </svg>
+                <div class="wrap">
+                    <div>
+                        <div class="eyebrow" style="color:#fff;opacity:.8">Nanotechnology Health &amp; Beauty</div>
+                        <h1>Science meets nature for <em>timeless you</em></h1>
+                        <p style="font-size:18px;opacity:.85;max-width:520px">Powered by advanced nanotechnology, which
+                            uses micro-sized particles to help active ingredients absorb into the skin for a smoother,
+                            fresher and more radiant look with regular use.</p>
+                        <div class="price">
+                            <button class="opt on"><b>₱4,900</b><span>1 JAR</span></button>
+                            <button class="opt"><b>₱6,380</b><span>2 JARS</span><small class="sv">Save ₱3,420</small><i
+                                    class="off"><em class="a">35% OFF</em></i></button>
+                        </div>
+                        <a class="btn" href="#buy">Order now</a>
+                    </div>
+                    <div class="pshow"><img class="pimg" src="./assets/a873746d6674505186d083d32c3b0055.png"
+                            alt="Firmax3 firming and lifting cream, boxed with the jar beside it"></div>
+                </div>
+            </section>
+
+            <section
+                style="background:#fff;border-top:4px solid #C9283E;border-bottom:1px solid #e1e5ee;padding:32px 0">
+                <div class="wrap">
+                    <div
+                        style="text-align:center;font:600 13px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#101D38;margin-bottom:22px">
+                        Awards and recognitions</div>
+                    <div
+                        style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:20px;align-items:center;justify-items:center">
+                        <img src="./assets/cb1fafbd4b4ab3ff18c326b6e6df3e75.jpg" alt="Halal Malaysia logo"
+                            style="width:100%;max-width:120px;height:auto">
+                        <img src="./assets/d8f64effb6a88bdee417b89218ff20f4.jpg"
+                            alt="BrandLaureate World Halal, BestBrands Awards 2018"
+                            style="width:100%;max-width:120px;height:auto">
+                        <img src="./assets/dd1f0358374561735f0f3a9e41b92506.jpg"
+                            alt="The World's Best Brands 2018, Best Selling Laureate"
+                            style="width:100%;max-width:120px;height:auto">
+                        <img src="./assets/1fa179f6da89df97778654c28cfd323b.jpg" alt="Asia Pacific Top Excellence Brand"
+                            style="width:100%;max-width:120px;height:auto">
+                        <img src="./assets/b8c9aa3e3a74bd5ad8b14bce7c9a429f.jpg" alt="World-Class Quality award"
+                            style="width:100%;max-width:120px;height:auto">
+                        <img src="./assets/2b78679d05c25d2392941557b8346af0.jpg" alt="Asia 100 Favourite Products"
+                            style="width:100%;max-width:120px;height:auto">
+                        <img src="./assets/326a9a6fbf1dfa8e1226ca72ad5e49d0.jpg" alt="Top Choice Consumers Award 2018"
+                            style="width:100%;max-width:120px;height:auto">
+                        <img src="./assets/7ee046c718035e208ab346a81d280a6b.jpg" alt="Best quality guaranteed seal"
+                            style="width:100%;max-width:120px;height:auto">
+                    </div>
+                </div>
+            </section>
+
+            <section class="sec" style="padding-bottom:40px">
+                <div class="wrap center">
+                    <div class="eyebrow">Packaging</div>
+                    <h2>Exploded view of the jar</h2>
+                    <p class="sub">Six parts work together to keep the cream fresh, clean and protected.</p>
+                    <div class="xv"
+                        style="margin-top:40px;border-radius:12px;overflow:hidden;border:1px solid #d5dbe8;background:#fff">
+                        <img class="xvi" src="./assets/80789411efcc625043bda152ac55f223.jpg"
+                            alt="Exploded view of the jar: crystal cap, sealable inner film, gold-tone ring, outer jar, inner container and inner seal lid"
+                            style="display:block;width:100%;height:auto"></div>
+                    <p class="xh">Swipe sideways to see all the parts →</p>
+                    <div class="cards" style="text-align:left;margin-top:32px">
+                        <div class="card">
+                            <h3>Protective cap</h3>
+                            <p>Crystal cap and sealable film guard the cream from air and dust.</p>
+                        </div>
+                        <div class="card">
+                            <h3>Strong structure</h3>
+                            <p>Gold-tone ring and outer jar give durability and a premium look.</p>
+                        </div>
+                        <div class="card">
+                            <h3>Fresh formula storage</h3>
+                            <p>Inner container and seal lid help prevent contamination.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="sec" style="padding-top:40px">
+                <div class="wrap center">
+                    <div class="eyebrow">Real stories</div>
+                    <h2>Hear from our customers</h2>
+                    <p class="sub">Add a short customer testimonial video or quote that you have permission to publish.
+                    </p>
+                    <div class="video">
+                        <div class="play" aria-label="Play video"><svg width="28" height="28" viewBox="0 0 24 24"
+                                fill="#fff" aria-hidden="true">
+                                <path d="M8 5v14l11-7z"></path>
+                            </svg></div>
+                    </div>
+                    <div class="note" style="text-align:left"><b>Notes.</b> Use this box for your official pricing
+                        statement, authorized sellers and any purchase information your customers should know.</div>
+                </div>
+            </section>
+
+            <section class="sec buy" id="buy">
+                <div class="wrap center">
+                    <div class="eyebrow" style="color:#fff;opacity:.8">Order</div>
+                    <h2>Purchase now</h2>
+                    <div class="box ofm" style="text-align:left">
+                        <form id="orderForm" novalidate="">
+                            <div class="frow">
+                                <div class="fld"><label class="vh" for="of-name">Full Name</label><input id="of-name"
+                                        name="name" type="text" autocomplete="name" placeholder="Full Name" required="">
+                                </div>
+                                <div class="fld"><label class="vh" for="of-phone">Phone Number</label><input
+                                        id="of-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel"
+                                        placeholder="Phone Number (09XX XXX XXXX)" required=""></div>
+                                <div class="fld"><label class="vh" for="of-addr">Complete Address</label><input
+                                        id="of-addr" name="address" type="text" autocomplete="street-address"
+                                        placeholder="Complete Address" required=""></div>
+                            </div>
+                            <div class="chk" role="group" aria-label="Choose your package">
+                                <label><input type="checkbox" name="pkg" value="1"
+                                        data-label="Buy 1 for ₱4,900 SRP per Firmax3 Cream" checked=""><span>Buy 1 for
+                                        ₱4,900 SRP per Firmax3 Cream</span></label>
+                                <label><input type="checkbox" name="pkg" value="2"
+                                        data-label="Buy 2 for ₱6,380 (Firmax3 Cream)"><span>Buy 2 for ₱6,380 (Firmax3
+                                        Cream)<small class="sv2">Save ₱3,420</small></span><i class="off"><em
+                                            class="a">35% OFF</em></i></label>
+                            </div>
+                            <div class="vh" aria-hidden="true"><label>Leave this empty<input name="website" type="text"
+                                        tabindex="-1" autocomplete="off"></label></div>
+                            <p class="ferr" id="of-err" role="alert" aria-live="polite"></p>
+                            <div class="fbtn"><button class="btn pill" type="submit">ORDER NOW</button></div>
+                            <ul class="perks2">
+                                <li>Nationwide home delivery</li>
+                                <li>Inspect and pay upon receipt</li>
+                            </ul>
+                        </form>
+                        <div class="fok" id="of-review" hidden="">
+                            <h3>Please review your order</h3>
+                            <p>Check that your details are correct. <b>Your order has not been sent yet.</b></p>
+                            <dl id="of-sum"></dl>
+                            <p class="ferr" id="of-err2" role="alert" aria-live="polite"></p>
+                            <div class="fbtns"><button class="btn pill ghost" type="button"
+                                    id="of-edit">EDIT</button><button class="btn pill" type="button"
+                                    id="of-confirm">CONFIRM ORDER</button></div>
+                        </div>
+                        <div class="fok" id="of-done" hidden="">
+                            <div class="tick" aria-hidden="true">✓</div>
+                            <h3>Order sent successfully!</h3>
+                            <p id="of-donemsg"></p>
+                            <dl id="of-sum2"></dl>
+                            <button class="btn pill ghost" type="button" id="of-new">PLACE ANOTHER ORDER</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="sec" id="how" style="background:#f3f5f9">
+                <div class="wrap center">
+                    <div class="eyebrow">Application guide</div>
+                    <h2>Proper application and use</h2>
+                    <p class="sub">Apply a small amount to each area shown and massage gently until absorbed.</p>
+                    <div class="gdesk"
+                        style="max-width:1000px;margin:40px auto 0;border-radius:14px;overflow:hidden;background:#101D38;box-shadow:0 16px 40px rgba(16,29,56,.28)">
+                        <img src="./assets/cadcbc72d1951384bbaef80290a129f1.jpg"
+                            alt="Firmax3 application guide showing the areas where the cream is applied: temples, neck, upper arm, wrist, groin crease, behind the knee and ankle"
+                            style="display:block;width:100%;height:auto" loading="lazy"></div>
+                    <div class="gmob">
+                        <div class="gcard"><img src="./assets/87cc00eab4049ae404f69511a9004cb6.jpg"
+                                alt="Illustration of the temporal area on the side of the head" loading="lazy">
+                            <div class="ghead"><span class="num"
+                                    style="width:34px;height:34px;font-size:15px">1</span>Temporal (Head)</div>
+                            <p>Side of the forehead, just above the ear.</p>
+                        </div>
+                        <div class="gcard"><img src="./assets/609ada1bffc1d8ebf37f833880b1d4f3.jpg"
+                                alt="Illustration of the side of the neck" loading="lazy">
+                            <div class="ghead"><span class="num"
+                                    style="width:34px;height:34px;font-size:15px">2</span>Carotid (Neck)</div>
+                            <p>Side of the neck, in the groove between the trachea and the muscle.</p>
+                        </div>
+                        <div class="gcard"><img src="./assets/c83d33dcbe6c5bdafd2f9eec90172c1d.jpg"
+                                alt="Illustration of the inner upper arm near the elbow" loading="lazy">
+                            <div class="ghead"><span class="num"
+                                    style="width:34px;height:34px;font-size:15px">3</span>Brachial (Upper Arm)</div>
+                            <p>Inner side of the upper arm, near the elbow.</p>
+                        </div>
+                        <div class="gcard"><img src="./assets/32ccdb1d133b468710908bf820a8b6d3.jpg"
+                                alt="Illustration of the thumb side of the wrist" loading="lazy">
+                            <div class="ghead"><span class="num"
+                                    style="width:34px;height:34px;font-size:15px">4</span>Radial (Wrist)</div>
+                            <p>Thumb side of the wrist, just below the thumb.</p>
+                        </div>
+                        <div class="gcard"><img src="./assets/c66a43a02d74dd10e1f5383cd477dfa1.jpg"
+                                alt="Illustration of the groin crease" loading="lazy">
+                            <div class="ghead"><span class="num"
+                                    style="width:34px;height:34px;font-size:15px">5</span>Femoral (Groin)</div>
+                            <p>Crease of the groin, midway between the hip and the pubic bone.</p>
+                        </div>
+                        <div class="gcard"><img src="./assets/3e746ad6f003d84a6ecbbfde174abbbb.jpg"
+                                alt="Illustration of the area behind the knee" loading="lazy">
+                            <div class="ghead"><span class="num"
+                                    style="width:34px;height:34px;font-size:15px">6</span>Popliteal (Behind Knee)</div>
+                            <p>Behind and slightly below the inner knee bone.</p>
+                        </div>
+                        <div class="gcard"><img src="./assets/297f64b80042f79c9a2cb65440c473fd.jpg"
+                                alt="Illustration of the inner ankle" loading="lazy">
+                            <div class="ghead"><span class="num"
+                                    style="width:34px;height:34px;font-size:15px">7</span>Posterior Tibial (Ankle)</div>
+                            <p>Behind and slightly below the inner ankle bone.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="sec cert" id="ingredients">
+                <div class="wrap center">
+                    <div class="eyebrow">Ingredients</div>
+                    <h2>Powered by natural ingredients</h2>
+                    <p class="sub">A look at the key ingredients behind the formula.</p>
+                    <div class="ingg">
+                        <figure><img src="./assets/6eaa018b0497c79411a140c0f60f21c0.jpg"
+                                alt="Pod fruit cut open beside a whole pod" loading="lazy">
+                            <figcaption><b>[Ingredient name]</b><span>[Add a short description of this
+                                    ingredient.]</span></figcaption>
+                        </figure>
+                        <figure><img src="./assets/4ad277d9e099019d1ce778e1be4087b1.jpg"
+                                alt="Fresh green apples, one cut in half" loading="lazy">
+                            <figcaption><b>Green apple</b><span>A fresh fruit ingredient often used in skin care for its
+                                    light, fresh feel.</span></figcaption>
+                        </figure>
+                        <figure><img src="./assets/714da10bb386d162356667aa658c281b.jpg"
+                                alt="Fresh aloe vera leaves and slices" loading="lazy">
+                            <figcaption><b>Aloe vera</b><span>A well-known plant ingredient used in skin care for its
+                                    light, hydrating feel.</span></figcaption>
+                        </figure>
+                        <figure><img src="./assets/d84e791442490aefe69e7333b2185281.jpg"
+                                alt="Plant root with heart-shaped green leaves" loading="lazy">
+                            <figcaption><b>[Ingredient name]</b><span>[Add a short description of this
+                                    ingredient.]</span></figcaption>
+                        </figure>
+                        <figure><img src="./assets/73dac9bad75bda17316284660d394677.jpg"
+                                alt="Fresh round green leaves on long stems" loading="lazy">
+                            <figcaption><b>Centella (pennywort)</b><span>A leafy plant widely used in skin care formulas
+                                    for its soothing, comforting feel.</span></figcaption>
+                        </figure>
+                        <figure><img src="./assets/ec87fd69e9b59ef998a2c6cba05c95b9.jpg" alt="Soybeans in an open pod"
+                                loading="lazy">
+                            <figcaption><b>Soybean</b><span>A plant-based ingredient used in skin care to give creams a
+                                    smooth, moisturizing texture.</span></figcaption>
+                        </figure>
+                        <figure><img src="./assets/d846fd83b48fd1ec12d98686179112e6.jpg"
+                                alt="Large green leaf beside brown fruits" loading="lazy">
+                            <figcaption><b>[Ingredient name]</b><span>[Add a short description of this
+                                    ingredient.]</span></figcaption>
+                        </figure>
+                        <figure><img src="./assets/4df0a2be3d5bd69d37fb7a211cba051f.jpg"
+                                alt="Red seaweed fronds with water splash" loading="lazy">
+                            <figcaption><b>Red seaweed</b><span>A marine ingredient used in skin care for its hydrating,
+                                    silky texture.</span></figcaption>
+                        </figure>
+                        <figure><img src="./assets/73503561db9b590befed2b089a13c44f.jpg"
+                                alt="Bundle of plant roots with green leaves" loading="lazy">
+                            <figcaption><b>[Ingredient name]</b><span>[Add a short description of this
+                                    ingredient.]</span></figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </section>
+
+            <section class="sec" style="background:#0c1a31;color:#fff">
+                <div class="wrap">
+                    <div class="center">
+                        <div class="eyebrow" style="color:#fff;opacity:.8">Know your skin</div>
+                        <h2>The skin layers</h2>
+                        <p class="sub" style="color:#c9d3ea">A simple look at the three layers of the skin and where a
+                            daily cream does its work.</p>
+                    </div>
+                    <div class="sk">
+                        <div style="display:flex;flex-direction:column;gap:22px">
+                            <div style="border-left:3px solid #C9283E;padding-left:18px">
+                                <h3 style="font-size:22px;display:flex;align-items:center;gap:12px"><b class="num"
+                                        style="width:32px;height:32px;font-size:15px;border:2px solid #fff">1</b>First
+                                    layer</h3>
+                                <div
+                                    style="font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#c9d3ea;margin:2px 0 6px">
+                                    Epidermis</div>
+                                <p style="font-size:15px;color:#e4e9f5">The outer layer that protects the body. A daily
+                                    cream cares for the look and feel of this surface.</p>
+                            </div>
+                            <div style="border-left:3px solid #C9283E;padding-left:18px">
+                                <h3 style="font-size:22px;display:flex;align-items:center;gap:12px"><b class="num"
+                                        style="width:32px;height:32px;font-size:15px;border:2px solid #fff">2</b>Second
+                                    layer</h3>
+                                <div
+                                    style="font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#c9d3ea;margin:2px 0 6px">
+                                    Dermis</div>
+                                <p style="font-size:15px;color:#e4e9f5">The supportive layer that contains collagen,
+                                    elastin and blood vessels.</p>
+                            </div>
+                            <div style="border-left:3px solid #C9283E;padding-left:18px">
+                                <h3 style="font-size:22px;display:flex;align-items:center;gap:12px"><b class="num"
+                                        style="width:32px;height:32px;font-size:15px;border:2px solid #fff">3</b>Third
+                                    layer</h3>
+                                <div
+                                    style="font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#c9d3ea;margin:2px 0 6px">
+                                    Subcutaneous</div>
+                                <p style="font-size:15px;color:#e4e9f5">The deepest layer, a soft cushion of fat that
+                                    insulates and protects.</p>
+                            </div>
+                        </div>
+                        <div style="width:100%;aspect-ratio:1/1;overflow:hidden;background:#0c1a31;position:relative">
+                            <img src="./assets/0c5dc6516a270ffe2d8cd7b8c398d2d8.gif"
+                                alt="Animation of a drop of cream above the three skin layers"
+                                style="width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block"><span
+                                style="position:absolute;left:2%;top:31%;transform:translateY(-50%);display:flex;align-items:center"><b
+                                    class="num"
+                                    style="width:32px;height:32px;font-size:15px;border:2px solid #fff">1</b><i
+                                    style="display:block;width:30px;height:2px;background:#fff"></i></span><span
+                                style="position:absolute;left:2%;top:56%;transform:translateY(-50%);display:flex;align-items:center"><b
+                                    class="num"
+                                    style="width:32px;height:32px;font-size:15px;border:2px solid #fff">2</b><i
+                                    style="display:block;width:30px;height:2px;background:#fff"></i></span><span
+                                style="position:absolute;left:2%;top:74%;transform:translateY(-50%);display:flex;align-items:center"><b
+                                    class="num"
+                                    style="width:32px;height:32px;font-size:15px;border:2px solid #fff">3</b><i
+                                    style="display:block;width:30px;height:2px;background:#fff"></i></span></div>
+                        <div style="display:flex;flex-direction:column;gap:20px">
+                            <div style="background:#C9283E;border-radius:10px;padding:28px">
+                                <div style="font:700 20px 'Playfair Display',serif;margin-bottom:8px">Daily care for the
+                                    skin surface</div>
+                                <p style="font-size:15px">Smooths and moisturizes the look of the outer layer when used
+                                    every morning and night.</p>
+                            </div>
+                            <div style="border:2px solid #fff;border-radius:10px;padding:24px">
+                                <div
+                                    style="font:700 14px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px">
+                                    Test results</div>
+                                <p style="font-size:14px;color:#c9d3ea">[ADD YOUR OWN TESTED RESULT HERE, with the study
+                                    or lab it came from. Leave blank if you have no test data.]</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="sec" id="reasons">
+                <div class="wrap two">
+                    <div
+                        style="aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#101D38;box-shadow:0 20px 40px rgba(16,29,56,.25)">
+                        <img src="./assets/1b5574e67ee61844cd4c0668f9c2563b.jpg"
+                            alt="Firmax3 firming and lifting cream with its black and gold box and open jar"
+                            style="display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%"></div>
+                    <div>
+                        <div class="eyebrow">Why choose it</div>
+                        <h2 style="font-size:38px;margin-top:10px">Five reasons to use it</h2>
+                        <ol class="rs">
+                            <li><span class="num">1</span>
+                                <div>
+                                    <h3>Daily care for uneven-looking skin</h3>
+                                    <p>Made for the look of uneven skin tone and dark spots. Used every day, it is
+                                        designed to help skin look clearer and more even.</p>
+                                </div>
+                            </li>
+                            <li><span class="num">2</span>
+                                <div>
+                                    <h3>Smooth, firm-looking skin</h3>
+                                    <p>A firming and lifting cream that leaves skin feeling clean and smooth, and
+                                        supports a fresher, younger-looking appearance.</p>
+                                </div>
+                            </li>
+                            <li><span class="num">3</span>
+                                <div>
+                                    <h3>Premium plant-based ingredients</h3>
+                                    <p>Crafted with premium plant-based ingredients. See the ingredients section above
+                                        for the full list.</p>
+                                </div>
+                            </li>
+                            <li><span class="num">4</span>
+                                <div>
+                                    <h3>Great value: about ₱106 a day</h3>
+                                    <p>A bundle of two jars is available at a promotional price and lasts about two
+                                        months with daily use, a cost-effective way to care for your skin.</p>
+                                    <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap">
+                                        <div style="background:#101D38;color:#fff;border-radius:10px;padding:12px 18px">
+                                            <b
+                                                style="display:block;font:700 24px 'Playfair Display',serif">₱6,380</b><span
+                                                style="font-size:12px;color:#c9d3ea">2-jar bundle, promo price</span>
+                                        </div>
+                                        <div style="background:#101D38;color:#fff;border-radius:10px;padding:12px 18px">
+                                            <b
+                                                style="display:block;font:700 24px 'Playfair Display',serif">₱106</b><span
+                                                style="font-size:12px;color:#c9d3ea">per day, over 2 months of
+                                                use</span></div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li><span class="num">5</span>
+                                <div>
+                                    <h3>From a trusted brand, imported from Malaysia</h3>
+                                    <p>Firmax3 is imported from Malaysia, and a Cosmetic Product Notification has been
+                                        acknowledged by the Food and Drug Administration of the Philippines.</p>
+                                </div>
+                            </li>
+                        </ol>
+                        <p style="margin-top:22px;font-size:13px;color:#6b7690">Results vary from person to person. Do a
+                            patch test on a small area before first use.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="sec cert">
+                <div class="wrap center">
+                    <div class="eyebrow">Authenticity</div>
+                    <h2>Know it's the real thing</h2>
+                    <p class="sub">How to recognize genuine Firmax3 Cream.</p>
+                    <div class="apanel">
+                        <div>
+                            <button type="button" class="certthumb"
+                                aria-label="Enlarge the FDA notification certificate"><img
+                                    src="./assets/052085947cc41f2b2fa65cfe0514e17f.jpg"
+                                    alt="FDA Philippines Notification of Cosmetic Product"></button>
+                            <div class="acap"><b>FDA Notification of Cosmetic Product</b><span>No. NN-1000014977218 ·
+                                    Valid until 21 August 2028</span><span class="tap" role="button" tabindex="0">Tap to
+                                    enlarge</span></div>
+                        </div>
+                        <div>
+                            <h3>Notified with the FDA Philippines</h3>
+                            <p class="at">A Cosmetic Product Notification for this product has been acknowledged by the
+                                Food and Drug Administration of the Philippines. Look for the hologram stamp on the box
+                                to confirm that you have the genuine product.</p>
+                            <p class="an">A cosmetic notification is not an approval or endorsement of the product by
+                                the FDA.</p>
+                        </div>
+                    </div>
+                    <div class="acards">
+                        <div class="acard">
+                            <div class="aic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="9"></circle>
+                                    <path d="M8 12.5l3 3 5-6"></path>
+                                </svg></div>
+                            <h3>Authentic product</h3>
+                            <p>Genuine Firmax3 Cream in its original black and gold box.</p>
+                        </div>
+                        <div class="acard">
+                            <div class="aic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path>
+                                </svg></div>
+                            <h3>FDA Philippines notified</h3>
+                            <p>Cosmetic notification acknowledged by the Food and Drug Administration of the
+                                Philippines.</p>
+                        </div>
+                        <div class="acard">
+                            <div class="aic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="4" y="4" width="16" height="16" rx="3"></rect>
+                                    <path d="M12 8v8M8 12h8"></path>
+                                </svg></div>
+                            <h3>Hologram stamp</h3>
+                            <p>Look for the stamp on the box to confirm it is the real product.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="final">
+                <div class="wrap">
+                    <h2>Get the 2-jar bundle for ₱6,380</h2>
+                    <p style="font-size:18px;opacity:.9">Two jars for ₱6,380 instead of ₱9,800, so you save ₱3,420.</p>
+                    <a class="btn" href="#buy">Order [Product Name]</a>
+                </div>
+            </section>
+
+            <section style="background:#f3f5f9;padding:40px 0">
+                <div class="wrap">
+                    <div
+                        style="max-width:820px;margin:0 auto;padding:22px 26px;border-left:4px solid #C9283E;background:#fff;font-size:13px;color:#2b3858">
+                        <b style="letter-spacing:.1em;text-transform:uppercase">Disclaimer</b>
+                        <p style="margin-top:8px">[Product Name] is a cosmetic skin care product. It is not a medicine
+                            and is not intended to diagnose, treat, cure or prevent any disease. Individual experiences
+                            and results vary. If you have a medical condition, please consult a licensed doctor and
+                            continue your prescribed treatment.</p>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="foot">
+                <div class="wrap">[YOUR BRAND] · [Phone] · [Email] · [City, Country]</div>
+            </footer>
+
+        </div>
+    </x-dc>
+    <script>
+        (function () {
+            var tries = 0;
+            function init() {
+                var h = document.querySelector('.hero');
+                if (!h) { if (tries++ < 30) setTimeout(init, 200); return; }
+                try {
+                    h.querySelectorAll('.price .opt').forEach(function (b) { b.addEventListener('click', function () { h.querySelectorAll('.price .opt').forEach(function (o) { o.classList.remove('on'); }); b.classList.add('on'); }); });
+                    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                    var box = document.createElement('div'); box.className = 'hp';
+                    for (var i = 0; i < 18; i++) {
+                        var p = document.createElement('i'); var s = 3 + Math.random() * 6;
+                        p.style.cssText = 'left:' + (Math.random() * 100) + '%;width:' + s + 'px;height:' + s + 'px;animation-duration:' + (7 + Math.random() * 8) + 's;animation-delay:' + (-Math.random() * 12) + 's;--dx:' + ((Math.random() - .5) * 120) + 'px;' + (i % 3 === 0 ? 'background:#C9283E;box-shadow:0 0 10px #C9283E' : 'box-shadow:0 0 8px #fff');
+                        box.appendChild(p);
+                    }
+                    h.insertBefore(box, h.firstChild);
+                    var ps = h.querySelector('.pshow');
+                    if (ps) {
+                        h.addEventListener('mousemove', function (e) { var r = h.getBoundingClientRect(); var nx = (e.clientX - r.left) / r.width - .5, ny = (e.clientY - r.top) / r.height - .5; ps.style.setProperty('--ry', (nx * 14) + 'deg'); ps.style.setProperty('--rx', (-ny * 10) + 'deg'); });
+                        h.addEventListener('mouseleave', function () { ps.style.setProperty('--ry', '0deg'); ps.style.setProperty('--rx', '0deg'); });
+                    }
+                } catch (err) { }
+            }
+            init();
+        })();
+    </script>
+    <script>
+        document.addEventListener('click', function (e) {
+            var n = document.querySelector('.nav'); if (!n || !e.target.closest) return;
+            var b = e.target.closest('.burger');
+            if (b) { n.classList.toggle('open'); b.setAttribute('aria-expanded', n.classList.contains('open') ? 'true' : 'false'); }
+            else if (e.target.closest('.nav nav a')) { n.classList.remove('open'); var x = n.querySelector('.burger'); if (x) x.setAttribute('aria-expanded', 'false'); }
+        });
+    </script>
+    <script>
+        (function () {
+            var tries = 0;
+            function init() {
+                var h = document.querySelector('.hero'), n = document.querySelector('.nav');
+                if (!h || !n) { if (tries++ < 30) setTimeout(init, 200); return; }
+                if (document.querySelector('.totop')) return;
+                var b = document.createElement('button');
+                b.className = 'totop'; b.type = 'button'; b.setAttribute('aria-label', 'Back to top');
+                b.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+                document.body.appendChild(b);
+                b.addEventListener('click', function () { var pg = document.querySelector('.pg') || h; try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (x) { window.scrollTo(0, 0); } pg.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+                var o = document.createElement('a');
+                o.className = 'fab-order'; o.href = '#buy'; o.textContent = 'ORDER NOW';
+                o.addEventListener('click', function (e) { var t = document.querySelector('#buy'); if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
+                document.body.appendChild(o);
+                function check() {
+                    var r = h.getBoundingClientRect(), by = document.querySelector('#buy'), inBuy = false;
+                    if (by) { var q = by.getBoundingClientRect(); inBuy = q.top < window.innerHeight * 0.7 && q.bottom > 0; }
+                    var past = r.bottom <= 76;
+                    var pgr = document.querySelector('.pg'), started = pgr ? pgr.getBoundingClientRect().top < -60 : past;
+                    b.classList.toggle('show', started);
+                    o.classList.toggle('show', past && !inBuy);
+                }
+                document.addEventListener('scroll', check, true);
+                window.addEventListener('resize', check);
+                setInterval(check, 250);
+                check();
+            }
+            init();
+        })();
+    </script>
+    <script>
+        (function () {
+            try {
+                if (matchMedia('(prefers-reduced-motion: reduce)').matches || matchMedia('(pointer: coarse)').matches) return;
+                var st = document.createElement('style');
+                st.textContent = '.cx{position:fixed;left:0;top:0;pointer-events:none;z-index:99999;clip-path:polygon(50% 0,100% 40%,50% 100%,0 40%);will-change:transform,opacity}.cxw{position:fixed;left:0;top:0;pointer-events:none;z-index:99999;filter:drop-shadow(0 0 4px rgba(255,255,255,.85))}';
+                document.head.appendChild(st);
+                var fills = ['linear-gradient(135deg,#fff 0%,#cfe0ff 45%,#fff 100%)', 'linear-gradient(135deg,#fff 0%,#C9283E 60%,#fff 100%)', 'linear-gradient(135deg,#e8f0ff 0%,#8fb0ff 50%,#fff 100%)'];
+                var lx = -100, ly = -100, last = 0;
+                document.addEventListener('mousemove', function (e) {
+                    var x = e.clientX, y = e.clientY, now = Date.now();
+                    if (now - last < 28 || Math.hypot(x - lx, y - ly) < 12) return;
+                    last = now; lx = x; ly = y;
+                    var s = 8 + Math.random() * 12, w = document.createElement('div');
+                    w.className = 'cxw';
+                    var c = document.createElement('div');
+                    c.className = 'cx';
+                    c.style.width = s + 'px'; c.style.height = s * 1.25 + 'px';
+                    c.style.background = fills[Math.floor(Math.random() * fills.length)];
+                    w.appendChild(c); document.body.appendChild(w);
+                    var dx = (Math.random() - .5) * 50, dy = 18 + Math.random() * 34, r = Math.random() * 60 - 30, r2 = r + (Math.random() * 180 - 90);
+                    var a = w.animate([
+                        { transform: 'translate(' + (x - s / 2) + 'px,' + (y - s / 2) + 'px) rotate(' + r + 'deg) scale(1)', opacity: 1 },
+                        { transform: 'translate(' + (x - s / 2 + dx) + 'px,' + (y - s / 2 + dy) + 'px) rotate(' + r2 + 'deg) scale(.1)', opacity: 0 }
+                    ], { duration: 650 + Math.random() * 450, easing: 'ease-out' });
+                    a.onfinish = function () { w.remove(); };
+                });
+            } catch (err) { }
+        })();
+    </script>
+    <script>
+        (function () {
+            function closeLb() { var l = document.querySelector('.lb'); if (l) l.remove(); }
+            function openLb() {
+                var im = document.querySelector('.certthumb img'); if (!im || document.querySelector('.lb')) return;
+                var l = document.createElement('div'); l.className = 'lb'; l.setAttribute('role', 'dialog'); l.setAttribute('aria-label', 'FDA notification certificate');
+                l.innerHTML = '<button type="button" class="lbx" aria-label="Close">&times;</button><img src="' + im.getAttribute('src') + '" alt="FDA Philippines Notification of Cosmetic Product">';
+                document.body.appendChild(l);
+            }
+            document.addEventListener('click', function (e) {
+                if (!e.target.closest) return;
+                if (e.target.closest('.lb')) { closeLb(); return; }
+                if (e.target.closest('.certthumb') || e.target.closest('.acap .tap')) { openLb(); }
+            });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') closeLb();
+                if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.classList && e.target.classList.contains('tap')) { e.preventDefault(); openLb(); }
+            });
+        })();
+    </script>
+    <script>
+        document.addEventListener('change', function (e) {
+            var t = e.target;
+            if (t && t.name === 'pkg' && t.checked) { document.querySelectorAll('input[name="pkg"]').forEach(function (o) { if (o !== t) o.checked = false; }); }
+        });
+    </script>
+    <script>
+        (function () {
+            /* Google Apps Script web app URL that saves orders to the sheet and emails the shop. */
+            var ORDER_ENDPOINT = 'https://script.google.com/macros/s/AKfycbw1mAZoj_fyUnElDT-HzKP70tPQrDWZz8bCgRZkxzPy18Qn-Jfsg82x_ZIoRzXVKd82/exec';
+            var order = null;
+            function $(i) { return document.getElementById(i); }
+            function normPhone(raw) {
+                var p = String(raw || '').replace(/[\s\-().]/g, '');
+                if (/^\+639\d{9}$/.test(p)) p = '0' + p.slice(3);
+                else if (/^639\d{9}$/.test(p)) p = '0' + p.slice(2);
+                else if (/^9\d{9}$/.test(p)) p = '0' + p;
+                if (!/^09\d{9}$/.test(p) || /^(\d)\1+$/.test(p)) return null;
+                return p;
+            }
+            function fmtPhone(p) { return p.replace(/^(\d{4})(\d{3})(\d{4})$/, '$1 $2 $3'); }
+            function peso(n) { return '\u20b1' + n.toLocaleString('en-US'); }
+            function fill(dl, o) {
+                dl.textContent = '';
+                [['Name', o.name], ['Phone', fmtPhone(o.phone)], ['Address', o.address], ['Order', o.package], ['Total', peso(o.total)]].forEach(function (r, i) {
+                    var dt = document.createElement('dt'); dt.textContent = r[0];
+                    var dd = document.createElement('dd'); dd.textContent = r[1]; if (i === 1 || i === 4) dd.className = 'hl';
+                    dl.appendChild(dt); dl.appendChild(dd);
+                });
+            }
+            function show(id) { ['orderForm', 'of-review', 'of-done'].forEach(function (x) { $(x).hidden = (x !== id); }); }
+            document.addEventListener('submit', function (e) {
+                var f = e.target; if (!f || f.id !== 'orderForm') return;
+                e.preventDefault();
+                var v = function (n) { return (f.elements[n] && f.elements[n].value || '').trim(); };
+                if (v('website')) return;
+                var err = $('of-err'), pkg = f.querySelector('input[name="pkg"]:checked');
+                ['name', 'phone', 'address'].forEach(function (n) { f.elements[n].removeAttribute('aria-invalid'); });
+                var phone = normPhone(v('phone')), bad = null, msg = '';
+                if (v('name').length < 2) { bad = 'name'; msg = 'Please enter your full name.'; }
+                else if (!phone) { bad = 'phone'; msg = 'Please enter a valid Philippine mobile number, for example 0917 123 4567.'; }
+                else if (v('address').length < 8) { bad = 'address'; msg = 'Please enter your complete address.'; }
+                else if (!pkg) { msg = 'Please choose Buy 1 or Buy 2.'; }
+                if (msg) { err.textContent = msg; if (bad) { f.elements[bad].setAttribute('aria-invalid', 'true'); f.elements[bad].focus(); } return; }
+                err.textContent = '';
+                var qty = pkg.value;
+                order = { name: v('name'), phone: phone, address: v('address'), package: pkg.getAttribute('data-label'), qty: qty, total: qty === '2' ? 6380 : 4900, website: '' };
+                f.elements.phone.value = fmtPhone(phone);
+                fill($('of-sum'), order); $('of-err2').textContent = '';
+                show('of-review');
+                var r = $('of-review'); if (r.scrollIntoView) r.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+            document.addEventListener('click', function (e) {
+                var id = e.target && e.target.id;
+                if (id === 'of-edit') { show('orderForm'); var n = $('of-name'); if (n) n.focus(); }
+                else if (id === 'of-new') { var f = $('orderForm'); f.reset(); order = null; show('orderForm'); }
+                else if (id === 'of-confirm' && order) {
+                    var btn = e.target, err = $('of-err2'), ed = $('of-edit');
+                    btn.disabled = true; ed.disabled = true; btn.textContent = 'SENDING...'; err.textContent = '';
+                    fetch(ORDER_ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(order) })
+                        .then(function () {
+                            fill($('of-sum2'), order);
+                            $('of-donemsg').textContent = 'Thank you, ' + order.name + '! Your order has been sent. We will contact you at ' + fmtPhone(order.phone) + ' to confirm it.';
+                            show('of-done');
+                        })
+                        .catch(function () { err.textContent = 'Sorry, your order could not be sent. Please check your internet connection and try again.'; })
+                        .then(function () { btn.disabled = false; ed.disabled = false; btn.textContent = 'CONFIRM ORDER'; });
+                }
+            });
+        })();
+    </script>
+    <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":3600}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+
+</html>
