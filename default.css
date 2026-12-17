@@ -358,8 +358,27 @@ body {
     background: #101D38;
     position: relative;
     display: flex;
+    flex-direction: column;
+    gap: 16px;
     align-items: center;
-    justify-content: center
+    justify-content: center;
+    text-decoration: none;
+    color: #fff;
+    box-shadow: 0 16px 40px rgba(16, 29, 56, .28)
+}
+
+.video .vlabel {
+    font: 600 15px Inter, sans-serif;
+    letter-spacing: .06em
+}
+
+.video .play {
+    transition: transform .2s
+}
+
+.video:hover .play,
+.video:focus-visible .play {
+    transform: scale(1.1)
 }
 
 .play {
@@ -1428,6 +1447,185 @@ body {
 .fok p {
     color: #2b3858;
     font-size: 15px
+}
+
+.vhead {
+    font: 700 22px 'Playfair Display', serif;
+    margin-top: 48px;
+    text-align: center
+}
+
+.vgrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 20px;
+    text-align: left
+}
+
+.vc[hidden] {
+    display: none
+}
+
+.vbox {
+    position: relative;
+    aspect-ratio: 16/9;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #101D38;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #fff;
+    box-shadow: 0 8px 22px rgba(16, 29, 56, .22);
+    text-align: center;
+    padding: 12px
+}
+
+.vbox .play {
+    width: 56px;
+    height: 56px
+}
+
+.vbox small {
+    font-size: 12px;
+    color: #c9d3ea
+}
+
+.vbox iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0
+}
+
+.vc h3 {
+    font: 700 16px Inter, sans-serif;
+    margin: 12px 0 2px;
+    color: #101D38
+}
+
+.vc p {
+    font-size: 13.5px;
+    color: #4b5873
+}
+
+.vmore {
+    text-align: center;
+    margin-top: 28px
+}
+
+.vmore .btn {
+    min-width: 220px;
+    border-radius: 999px;
+    letter-spacing: .08em
+}
+
+@media(max-width:600px) {
+    .vgrid {
+        grid-template-columns: 1fr
+    }
+}
+
+.video iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 10px
+}
+
+button.video {
+    border: 0;
+    padding: 0;
+    width: 100%;
+    cursor: pointer;
+    font: inherit;
+    color: #fff
+}
+
+button.vbox {
+    border: 0;
+    width: 100%;
+    cursor: pointer;
+    font: inherit
+}
+
+.ytfb {
+    text-align: center;
+    margin-top: 12px;
+    font-size: 13px
+}
+
+.ytfb a {
+    color: #4b5873;
+    text-decoration: underline;
+    text-underline-offset: 3px
+}
+
+.vc.sel .vbox {
+    outline: 3px solid #C9283E;
+    outline-offset: 3px
+}
+
+.vc.sel .vbox:before {
+    content: "NOW PLAYING";
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 2;
+    background: #C9283E;
+    color: #fff;
+    font: 700 11px Inter, sans-serif;
+    letter-spacing: .08em;
+    padding: 4px 10px;
+    border-radius: 999px
+}
+
+.vc.sel h3 {
+    color: #C9283E
+}
+
+.fnow {
+    text-align: center;
+    margin-top: 14px;
+    font-weight: 700;
+    color: #C9283E;
+    font-size: 15px
+}
+
+.fnow[hidden] {
+    display: none
+}
+
+.unmute {
+    position: absolute;
+    left: 12px;
+    bottom: 52px;
+    z-index: 3;
+    background: #C9283E;
+    color: #fff;
+    border: 2px solid #fff;
+    border-radius: 999px;
+    font: 700 13px Inter, sans-serif;
+    padding: 8px 14px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .4)
+}
+
+.fhint {
+    text-align: center;
+    margin-top: 6px;
+    font-size: 13px;
+    color: #4b5873
+}
+
+.fhint[hidden] {
+    display: none
 }
 
 .final {
