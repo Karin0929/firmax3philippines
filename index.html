@@ -862,6 +862,75 @@
             });
         })();
     </script>
+    <script>
+        document.addEventListener('click', function (e) {
+            var b = e.target && e.target.closest && e.target.closest('#vmore');
+            if (!b) return;
+            var hid = document.querySelectorAll('#vgrid .vc[hidden]');
+            for (var i = 0; i < 3 && i < hid.length; i++) { hid[i].hidden = false; }
+            if (document.querySelectorAll('#vgrid .vc[hidden]').length === 0) { document.getElementById('vmorewrap').hidden = true; }
+        });
+    </script>
+    <script>
+        (function () {
+            var cur = null, timer = null;
+            function ytOrigin() { return /^https?:$/.test(location.protocol) ? '&origin=' + encodeURIComponent(location.origin) : ''; }
+            function send(frame, obj) { try { frame.contentWindow.postMessage(JSON.stringify(obj), '*'); } catch (_) { } }
+            function setHint(show) { var h = document.getElementById('fhint'); if (h) h.hidden = !show; }
+            function playIn(feat, id, muted) {
+                clearTimeout(timer);
+                var box = document.createElement('div'); box.className = 'video';
+                var f = document.createElement('iframe');
+                f.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0&enablejsapi=1' + ytOrigin() + (muted ? '&mute=1' : '');
+                f.title = 'YouTube video player';
+                f.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+                f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+                f.setAttribute('allowfullscreen', '');
+                f.setAttribute('frameborder', '0');
+                f.addEventListener('load', function () { send(f, { event: 'listening', id: 1, channel: 'widget' }); });
+                box.appendChild(f);
+                if (muted) {
+                    var u = document.createElement('button'); u.type = 'button'; u.className = 'unmute'; u.textContent = 'Tap to unmute';
+                    u.addEventListener('click', function (ev) { ev.stopPropagation(); send(f, { event: 'command', func: 'unMute', args: [] }); send(f, { event: 'command', func: 'setVolume', args: [100] }); u.remove(); });
+                    box.appendChild(u);
+                }
+                feat.textContent = ''; feat.appendChild(box);
+                cur = { box: box, frame: f, id: id, playing: false };
+                var l = document.getElementById('ytlink'); if (l) l.href = 'https://www.youtube.com/watch?v=' + id;
+                timer = setTimeout(function () {
+                    if (!cur || cur.playing || cur.frame !== f) return;
+                    if (!muted) { playIn(feat, id, true); } else { setHint(true); }
+                }, 2800);
+            }
+            window.addEventListener('message', function (e) {
+                if (!cur || String(e.origin).indexOf('youtube.com') < 0 || e.source !== cur.frame.contentWindow) return;
+                var d = e.data;
+                if (typeof d === 'string') { try { d = JSON.parse(d); } catch (_) { return; } }
+                if (!d) return;
+                var st = null;
+                if (d.event === 'onStateChange') st = d.info;
+                else if (d.event === 'infoDelivery' && d.info && typeof d.info.playerState === 'number') st = d.info.playerState;
+                if (st === 1 || st === 3) { cur.playing = true; setHint(false); }
+            });
+            document.addEventListener('click', function (e) {
+                var t = e.target && e.target.closest && e.target.closest('button[data-yt]');
+                if (!t) return;
+                var feat = document.getElementById('feat'); if (!feat) return;
+                var id = t.getAttribute('data-yt'), card = t.closest('.vc');
+                setHint(false);
+                if (card) {
+                    document.querySelectorAll('#vgrid .vc.sel').forEach(function (c) { c.classList.remove('sel'); });
+                    card.classList.add('sel');
+                    var h = card.querySelector('h3'), n = document.getElementById('fnow');
+                    if (n) { n.textContent = 'Now playing: ' + (h ? h.textContent : 'video'); n.hidden = false; }
+                    playIn(feat, id, false);
+                    if (feat.scrollIntoView) feat.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                } else {
+                    playIn(feat, id, false);
+                }
+            });
+        })();
+    </script>
     <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":3600}}'>
 class Component extends DCLogic {
 renderVals() { return {}; }
