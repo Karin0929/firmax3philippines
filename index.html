@@ -931,6 +931,40 @@
             });
         })();
     </script>
+    <script>
+        (function () {
+            var tries = 0, cache = {};
+            function title(id) {
+                if (!cache[id]) { cache[id] = fetch('https://www.youtube.com/oembed?url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id) + '&format=json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
+                return cache[id];
+            }
+            function init() {
+                var btns = document.querySelectorAll('button[data-yt]');
+                if (!btns.length) { if (tries++ < 30) setTimeout(init, 200); return; }
+                btns.forEach(function (btn) {
+                    if (btn.querySelector('.vthumb')) return;
+                    var id = btn.getAttribute('data-yt');
+                    var img = new Image();
+                    img.className = 'vthumb'; img.alt = ''; img.decoding = 'async';
+                    img.addEventListener('load', function () { btn.classList.add('hasthumb'); });
+                    img.addEventListener('error', function () { img.remove(); });
+                    img.src = btn.getAttribute('data-thumb') || ('https://i.ytimg.com/vi/' + id + '/hqdefault.jpg');
+                    btn.insertBefore(img, btn.firstChild);
+                });
+                document.querySelectorAll('#vgrid .vc').forEach(function (card) {
+                    var b = card.querySelector('button[data-yt]');
+                    if (!b || card.hasAttribute('data-keep')) return;
+                    title(b.getAttribute('data-yt')).then(function (j) {
+                        if (!j) return;
+                        var h = card.querySelector('h3'), p = card.querySelector('p');
+                        if (h && j.title) h.textContent = j.title;
+                        if (p && j.author_name) p.textContent = j.author_name;
+                    });
+                });
+            }
+            init();
+        })();
+    </script>
     <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":3600}}'>
 class Component extends DCLogic {
 renderVals() { return {}; }
