@@ -237,6 +237,9 @@
                                 guarantee the authenticity or quality of products bought from other sellers.</li>
                             <li>When your order arrives, check for the hologram stamp on the box.</li>
                             <li>Nationwide home delivery. Inspect your order and pay upon receipt.</li>
+                            <li>Returns and refunds: if your item arrives damaged or you receive the wrong item, contact
+                                us within 48 hours (sample) of delivery with a photo or unboxing video, and we will
+                                replace it or refund you.</li>
                         </ul>
                     </div>
                 </div>
@@ -255,9 +258,25 @@
                                 <div class="fld"><label class="vh" for="of-phone">Phone Number</label><input
                                         id="of-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel"
                                         placeholder="Phone Number (09XX XXX XXXX)" required=""></div>
-                                <div class="fld"><label class="vh" for="of-addr">Complete Address</label><input
-                                        id="of-addr" name="address" type="text" autocomplete="street-address"
-                                        placeholder="Complete Address" required=""></div>
+                                <div class="fld"><label class="vh" for="of-street">House / unit no. and
+                                        street</label><input id="of-street" name="street" type="text"
+                                        autocomplete="address-line1" placeholder="House / Unit No., Street" required="">
+                                </div>
+                                <div class="fld"><label class="vh" for="of-brgy">Barangay</label><input id="of-brgy"
+                                        name="barangay" type="text" autocomplete="address-line2" placeholder="Barangay"
+                                        required=""></div>
+                                <div class="fld"><label class="vh" for="of-city">City or municipality</label><input
+                                        id="of-city" name="city" type="text" autocomplete="address-level2"
+                                        placeholder="City / Municipality" required=""></div>
+                                <div class="fld"><label class="vh" for="of-prov">Province</label><input id="of-prov"
+                                        name="province" type="text" autocomplete="address-level1" placeholder="Province"
+                                        required=""></div>
+                                <div class="fld"><label class="vh" for="of-zip">Postal code (optional)</label><input
+                                        id="of-zip" name="postal" type="text" inputmode="numeric" maxlength="4"
+                                        autocomplete="postal-code" placeholder="Postal Code (optional)"></div>
+                                <div class="fld span2"><label class="vh" for="of-land">Landmark or delivery notes
+                                        (optional)</label><input id="of-land" name="landmark" type="text"
+                                        placeholder="Landmark or delivery notes (optional)"></div>
                             </div>
                             <div class="chk" role="group" aria-label="Choose your package">
                                 <label><input type="checkbox" name="pkg" value="1"
@@ -270,8 +289,16 @@
                             </div>
                             <div class="vh" aria-hidden="true"><label>Leave this empty<input name="website" type="text"
                                         tabindex="-1" autocomplete="off"></label></div>
+                            <label class="consent"><input type="checkbox" name="consent" id="of-consent"><span>I agree
+                                    to the <a href="#privacy" id="privlink">Privacy Notice</a> and allow [Distributor
+                                    name] to contact me about my order.</span></label>
                             <p class="ferr" id="of-err" role="alert" aria-live="polite"></p>
                             <div class="fbtn"><button class="btn pill" type="submit">ORDER NOW</button></div>
+                            <ul class="perks2">
+                                <li>Nationwide home delivery</li>
+                                <li>Inspect and pay upon receipt</li>
+                                <li>Damaged or wrong item? Tell us within 48 hours (sample)</li>
+                            </ul>
                         </form>
                         <div class="fok" id="of-review" hidden="">
                             <h3>Please review your order</h3>
@@ -285,6 +312,9 @@
                         <div class="fok" id="of-done" hidden="">
                             <div class="tick" aria-hidden="true">✓</div>
                             <h3>Order sent successfully!</h3>
+                            <p class="onote">Your order number</p>
+                            <div class="ocode" id="of-code"></div>
+                            <p class="onote">Please keep this number and quote it when you contact us.</p>
                             <p id="of-donemsg"></p>
                             <dl id="of-sum2"></dl>
                             <button class="btn pill ghost" type="button" id="of-new">PLACE ANOTHER ORDER</button>
@@ -667,6 +697,21 @@
                         <p style="margin-top:8px">
                             Firmax3 is a cosmetic product for external use on the skin. It is not a drug or medicine and is not intended to diagnose, treat, cure or prevent any disease or medical condition. A Cosmetic Product Notification for this product has been acknowledged by the Food and Drug Administration of the Philippines. Results vary from person to person. Do a patch test on a small area before first use and stop using it if irritation occurs. 
                     </div>
+                </div>
+            </section>
+
+            <section style="background:#f3f5f9;padding:0 0 40px">
+                <div class="wrap">
+                    <details class="priv" id="privacy">
+                        <summary>Privacy Notice</summary>
+                        <p>We collect your name, phone number, delivery address and order details only to process,
+                            deliver and confirm your order and to contact you about it. Your information is shared only
+                            with the seller handling your order and the courier delivering it, and it is not sold. We
+                            keep it only as long as needed for your order and our records, and then delete or anonymize
+                            it. You may ask to see, correct or delete your information, or withdraw your consent, by
+                            contacting the seller using the details in “Who is selling”. This notice follows the Data
+                            Privacy Act of 2012 (Republic Act No. 10173).</p>
+                    </details>
                 </div>
             </section>
 
