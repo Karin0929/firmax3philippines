@@ -416,7 +416,7 @@ body {
 }
 
 .buy label {
-    display: block;
+    /*display: block; */
     font: 600 13px Inter, sans-serif;
     margin: 14px 0 6px
 }
