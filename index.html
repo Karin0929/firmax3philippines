@@ -862,48 +862,74 @@
             }
             function fmtPhone(p) { return p.replace(/^(\d{4})(\d{3})(\d{4})$/, '$1 $2 $3'); }
             function peso(n) { return '\u20b1' + n.toLocaleString('en-US'); }
-            function fill(dl, o) {
+            function orderNo() {
+                var d = new Date(), z = function (n) { return String(n).padStart(2, '0'); };
+                var al = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = '', b = new Uint32Array(4);
+                if (window.crypto && crypto.getRandomValues) { crypto.getRandomValues(b); } else { for (var i = 0; i < 4; i++)b[i] = Math.floor(Math.random() * 4294967296); }
+                for (var j = 0; j < 4; j++)r += al.charAt(b[j] % al.length);
+                return 'FMX-' + String(d.getFullYear()).slice(2) + z(d.getMonth() + 1) + z(d.getDate()) + '-' + r;
+            }
+            function addrLine(o) {
+                var br = o.barangay.replace(/^(brgy|barangay)\.?\s*/i, '');
+                return [o.street, 'Brgy. ' + br, o.city, o.province + (o.postal ? ' ' + o.postal : '')].join(', ');
+            }
+            function fill(dl, o, withNo) {
                 dl.textContent = '';
-                [['Name', o.name], ['Phone', fmtPhone(o.phone)], ['Address', o.address], ['Order', o.package], ['Total', peso(o.total)]].forEach(function (r, i) {
+                var rows = [];
+                if (withNo) rows.push(['Order no.', o.orderNo, 1]);
+                rows.push(['Name', o.name], ['Phone', fmtPhone(o.phone), 1], ['Address', addrLine(o)]);
+                if (o.landmark) rows.push(['Notes', o.landmark]);
+                rows.push(['Order', o.package], ['Total', peso(o.total), 1]);
+                rows.forEach(function (r) {
                     var dt = document.createElement('dt'); dt.textContent = r[0];
-                    var dd = document.createElement('dd'); dd.textContent = r[1]; if (i === 1 || i === 4) dd.className = 'hl';
+                    var dd = document.createElement('dd'); dd.textContent = r[1]; if (r[2]) dd.className = 'hl';
                     dl.appendChild(dt); dl.appendChild(dd);
                 });
             }
             function show(id) { ['orderForm', 'of-review', 'of-done'].forEach(function (x) { $(x).hidden = (x !== id); }); }
+            var FIELDS = ['name', 'phone', 'street', 'barangay', 'city', 'province', 'postal'];
             document.addEventListener('submit', function (e) {
                 var f = e.target; if (!f || f.id !== 'orderForm') return;
                 e.preventDefault();
                 var v = function (n) { return (f.elements[n] && f.elements[n].value || '').trim(); };
                 if (v('website')) return;
                 var err = $('of-err'), pkg = f.querySelector('input[name="pkg"]:checked');
-                ['name', 'phone', 'address'].forEach(function (n) { f.elements[n].removeAttribute('aria-invalid'); });
+                FIELDS.forEach(function (n) { f.elements[n].removeAttribute('aria-invalid'); });
                 var phone = normPhone(v('phone')), bad = null, msg = '';
                 if (v('name').length < 2) { bad = 'name'; msg = 'Please enter your full name.'; }
                 else if (!phone) { bad = 'phone'; msg = 'Please enter a valid Philippine mobile number, for example 0917 123 4567.'; }
-                else if (v('address').length < 8) { bad = 'address'; msg = 'Please enter your complete address.'; }
+                else if (v('street').length < 5) { bad = 'street'; msg = 'Please enter your house or unit number and street.'; }
+                else if (v('barangay').length < 2) { bad = 'barangay'; msg = 'Please enter your barangay.'; }
+                else if (v('city').length < 2) { bad = 'city'; msg = 'Please enter your city or municipality.'; }
+                else if (v('province').length < 2) { bad = 'province'; msg = 'Please enter your province.'; }
+                else if (v('postal') && !/^\d{4}$/.test(v('postal'))) { bad = 'postal'; msg = 'The postal code should be 4 digits, or leave it blank.'; }
                 else if (!pkg) { msg = 'Please choose Buy 1 or Buy 2.'; }
-                if (msg) { err.textContent = msg; if (bad) { f.elements[bad].setAttribute('aria-invalid', 'true'); f.elements[bad].focus(); } return; }
+                else if (!f.elements.consent.checked) { msg = 'Please tick the box to agree to the Privacy Notice.'; }
+                if (msg) { err.textContent = msg; if (bad) { f.elements[bad].setAttribute('aria-invalid', 'true'); f.elements[bad].focus(); } else if (!pkg) { } else { f.elements.consent.focus(); } return; }
                 err.textContent = '';
                 var qty = pkg.value;
-                order = { name: v('name'), phone: phone, address: v('address'), package: pkg.getAttribute('data-label'), qty: qty, total: qty === '2' ? 6380 : 4900, website: '' };
+                order = { name: v('name'), phone: phone, street: v('street'), barangay: v('barangay'), city: v('city'), province: v('province'), postal: v('postal'), landmark: v('landmark'), package: pkg.getAttribute('data-label'), qty: qty, total: qty === '2' ? 6380 : 4900, consent: 'Yes', website: '' };
                 f.elements.phone.value = fmtPhone(phone);
-                fill($('of-sum'), order); $('of-err2').textContent = '';
+                fill($('of-sum'), order, false); $('of-err2').textContent = '';
                 show('of-review');
                 var r = $('of-review'); if (r.scrollIntoView) r.scrollIntoView({ behavior: 'smooth', block: 'center' });
             });
             document.addEventListener('click', function (e) {
-                var id = e.target && e.target.id;
+                var t = e.target, id = t && t.id;
+                if (t && t.closest && t.closest('a[href="#privacy"]')) { e.preventDefault(); var d = $('privacy'); if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'center' }); } return; }
                 if (id === 'of-edit') { show('orderForm'); var n = $('of-name'); if (n) n.focus(); }
-                else if (id === 'of-new') { var f = $('orderForm'); f.reset(); order = null; show('orderForm'); }
+                else if (id === 'of-new') { $('orderForm').reset(); order = null; show('orderForm'); }
                 else if (id === 'of-confirm' && order) {
-                    var btn = e.target, err = $('of-err2'), ed = $('of-edit');
+                    var btn = t, err = $('of-err2'), ed = $('of-edit');
+                    if (!order.orderNo) order.orderNo = orderNo();
                     btn.disabled = true; ed.disabled = true; btn.textContent = 'SENDING...'; err.textContent = '';
                     fetch(ORDER_ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(order) })
                         .then(function () {
-                            fill($('of-sum2'), order);
+                            fill($('of-sum2'), order, false);
+                            $('of-code').textContent = order.orderNo;
                             $('of-donemsg').textContent = 'Thank you, ' + order.name + '! Your order has been sent. We will contact you at ' + fmtPhone(order.phone) + ' to confirm it.';
                             show('of-done');
+                            var dn = $('of-done'); if (dn.scrollIntoView) dn.scrollIntoView({ behavior: 'smooth', block: 'center' });
                         })
                         .catch(function () { err.textContent = 'Sorry, your order could not be sent. Please check your internet connection and try again.'; })
                         .then(function () { btn.disabled = false; ed.disabled = false; btn.textContent = 'CONFIRM ORDER'; });
@@ -1012,6 +1038,17 @@
                 });
             }
             init();
+        })();
+    </script>
+    <script>
+        (function () {
+            var t = 0;
+            function chk() {
+                var w = document.getElementById('vmorewrap'), g = document.getElementById('vgrid');
+                if (!w || !g) { if (t++ < 30) setTimeout(chk, 200); return; }
+                w.hidden = g.querySelectorAll('.vc').length <= 3;
+            }
+            chk();
         })();
     </script>
     <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":3600}}'>
