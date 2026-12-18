@@ -418,7 +418,8 @@ body {
 .buy label {
     /*display: block; */
     font: 600 13px Inter, sans-serif;
-    margin: 14px 0 6px
+    margin: 14px 0 6px;
+    align-items: center;
 }
 
 .buy .in {
