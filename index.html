@@ -1030,7 +1030,7 @@
                 }
                 feat.textContent = ''; feat.appendChild(box);
                 cur = { box: box, frame: f, id: id, playing: false };
-                var l = document.getElementById('ytlink'); if (l) l.href = 'https://www.youtube.com/watch?v=' + id;
+                var l = document.getElementById('ytlink'); if (l) { l.href = 'https://www.youtube.com/watch?v=' + id; if (l.parentNode) l.parentNode.hidden = false; }
                 timer = setTimeout(function () {
                     if (!cur || cur.playing || cur.frame !== f) return;
                     if (!muted) { playIn(feat, id, true); } else { setHint(true); }
