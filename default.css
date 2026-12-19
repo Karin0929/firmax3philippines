@@ -416,10 +416,9 @@ body {
 }
 
 .buy label {
-    /*display: block; */
+    display: block;
     font: 600 13px Inter, sans-serif;
-    margin: 14px 0 6px;
-    align-items: center;
+    margin: 14px 0 6px
 }
 
 .buy .in {
@@ -1932,6 +1931,33 @@ button.vbox {
     .vd-arrow {
         animation: vdbob 1.8s ease-in-out infinite
     }
+}
+
+.whead {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px
+}
+
+.wlogo {
+    display: block;
+    flex: none;
+    height: 68px;
+    width: auto;
+    margin: 0
+}
+
+.wtxt {
+    min-width: 0
+}
+
+.wtxt h3 {
+    margin: 0 0 4px
+}
+
+.wtxt .wl {
+    margin: 0
 }
 
 .final {
